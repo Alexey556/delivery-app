@@ -1,0 +1,932 @@
+/* ══════════════════════════════════════════════════
+   Переменные и база
+   ══════════════════════════════════════════════════ */
+
+:root {
+  --text: #3a3644;
+  --text-h: #17131f;
+  --text-soft: #6f6880;
+  --bg: #efedf6;
+  --surface: #ffffff;
+  --border: #ded9ea;
+  --code-bg: #ece9f5;
+
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-soft: rgba(109, 40, 217, 0.1);
+  --accent-border: rgba(109, 40, 217, 0.45);
+
+  --success: #15803d;
+  --success-bg: rgba(21, 128, 61, 0.12);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.1);
+  --danger-border: rgba(220, 38, 38, 0.45);
+
+  --grad: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+
+  --shadow-sm: 0 1px 2px rgba(23, 19, 31, 0.08);
+  --shadow: 0 4px 8px -2px rgba(23, 19, 31, 0.08), 0 14px 24px -6px rgba(23, 19, 31, 0.12);
+  --shadow-lg: 0 12px 36px -8px rgba(23, 19, 31, 0.25);
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --speed: 180ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 17px/150% var(--sans);
+  letter-spacing: 0.1px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #bcb6c8;
+    --text-h: #f6f4fa;
+    --text-soft: #948da3;
+    --bg: #161521;
+    --surface: #201f2e;
+    --border: #363448;
+    --code-bg: #292838;
+
+    --accent: #a78bfa;
+    --accent-hover: #c4b5fd;
+    --accent-soft: rgba(167, 139, 250, 0.16);
+    --accent-border: rgba(167, 139, 250, 0.5);
+
+    --grad: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.3), 0 14px 24px -6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 44px -8px rgba(0, 0, 0, 0.6);
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+h1 { font-size: 42px; line-height: 120%; margin: 32px 0 24px; }
+h2 { font-size: 22px; line-height: 125%; }
+h3 { font-size: 19px; }
+
+p { margin: 0; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--speed) var(--ease);
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--code-bg);
+}
+
+/* ══════════════════════════════════════════════════
+   Анимации
+   ══════════════════════════════════════════════════ */
+
+.content,
+.orders,
+.calendar {
+  animation: rise 320ms var(--ease) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shake {
+  10%, 90%       { transform: translateX(-1px); }
+  20%, 80%       { transform: translateX(2px); }
+  30%, 50%, 70%  { transform: translateX(-3px); }
+  40%, 60%       { transform: translateX(3px); }
+}
+
+@keyframes dayPop {
+  0%   { transform: scale(0.85); }
+  60%  { transform: scale(1.12); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0.5), 0 8px 24px -4px rgba(109, 40, 217, 0.55); }
+  70%  { box-shadow: 0 0 0 14px rgba(109, 40, 217, 0), 0 8px 24px -4px rgba(109, 40, 217, 0.55); }
+  100% { box-shadow: 0 0 0 0 rgba(109, 40, 217, 0), 0 8px 24px -4px rgba(109, 40, 217, 0.55); }
+}
+
+/* ══════════════════════════════════════════════════
+   Кнопки — единая геометрия
+   ══════════════════════════════════════════════════ */
+
+button {
+  font: inherit;
+  font-weight: 500;
+  color: var(--text-h);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease),
+    transform var(--speed) var(--ease),
+    color var(--speed) var(--ease);
+}
+
+button:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: var(--shadow-sm);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent-border);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button.ghost {
+  padding: 7px 12px;
+  color: var(--accent);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+button.ghost:hover {
+  background: var(--accent-soft);
+  transform: none;
+  box-shadow: none;
+}
+
+button.primary {
+  color: #fff;
+  background: var(--grad);
+  border-color: transparent;
+  font-weight: 600;
+}
+button.primary:hover {
+  background: var(--grad);
+  box-shadow: 0 6px 18px -4px rgba(109, 40, 217, 0.5);
+}
+
+button.danger {
+  color: var(--danger);
+  background: transparent;
+  border-color: var(--danger-border);
+}
+button.danger:hover {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+button.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--text-soft);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  font-size: 16px;
+}
+button.close:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+  transform: rotate(90deg);
+  box-shadow: none;
+}
+
+button.fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  padding: 0 28px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  background: var(--grad);
+  border-color: transparent;
+  animation: pulse-ring 2.4s var(--ease) infinite;
+}
+button.fab:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+button.fab:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-color-scheme: dark) {
+  button.primary,
+  button.fab {
+    color: #f6f4fa;
+  }
+}
+
+/* Кнопка-телефон */
+.tel-btn {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tel-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.tel-btn:disabled,
+.tel-btn.disabled {
+  color: var(--text-soft);
+  background: var(--bg);
+  border-color: var(--border);
+  cursor: not-allowed;
+  transform: none;
+  text-decoration: none;
+}
+@media (prefers-color-scheme: dark) {
+  .tel-btn:hover { color: #161521; }
+}
+
+/* ══════════════════════════════════════════════════
+   Топбар — градиентная шапка
+   ══════════════════════════════════════════════════ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--grad);
+  border-bottom: none;
+  box-shadow: var(--shadow);
+  animation: rise 320ms var(--ease) both;
+}
+
+.topbar h2 { color: #fff; }
+
+/* Кнопка-гамбургер */
+.menu-wrap {
+  position: relative;
+}
+
+.burger {
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform var(--speed) var(--ease), opacity var(--speed) var(--ease);
+}
+
+/* Линии складываются в крестик, когда меню открыто */
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.burger:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Невидимая подложка под меню — закрывает его по клику мимо */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  cursor: default;
+}
+.menu-backdrop:hover { transform: none; }
+
+/* Всплывающая панель меню */
+.menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 41;
+  min-width: 220px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: pop 200ms var(--ease);
+  transform-origin: top left;
+}
+
+/* Хвостик, связывающий панель с бургером */
+.menu-panel::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 16px;
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+/* Пункты меню — полная ширина, без общей высоты кнопок */
+.menu-panel button {
+  height: 42px;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0 14px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-h);
+}
+
+.menu-panel button:hover {
+  background: var(--accent-soft);
+  color: var(--text-h);
+  transform: none;
+  box-shadow: none;
+}
+
+.menu-panel button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.menu-panel button.menu-logout {
+  color: var(--danger);
+}
+.menu-panel button.menu-logout:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 6px 8px;
+  background: var(--border);
+}
+
+/* Имя и аватар в шапке */
+.topbar .who {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  height: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.topbar .who span {
+  color: #fff;
+  font-weight: 500;
+}
+.topbar .who:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: none;
+}
+
+/* ══════════════════════════════════════════════════
+   Аватарка
+   ══════════════════════════════════════════════════ */
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.topbar .avatar {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ══════════════════════════════════════════════════
+   Каркас
+   ══════════════════════════════════════════════════ */
+
+.content {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .content { padding: 16px; gap: 16px; }
+  .topbar { padding: 12px 16px; }
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ══════════════════════════════════════════════════
+   Календарь
+   ══════════════════════════════════════════════════ */
+
+.calendar {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cal-head span {
+  font-weight: 600;
+  color: var(--text-h);
+  text-transform: capitalize;
+}
+
+.cal-head button {
+  height: 36px;
+  width: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-grid .wd {
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-soft);
+}
+
+.cal-grid .day {
+  position: relative;
+  padding: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-h);
+  border-radius: 10px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-grid .day:hover {
+  background: var(--accent-soft);
+  color: var(--text-h);
+  transform: scale(1.08);
+  box-shadow: none;
+}
+
+.cal-grid .day.today {
+  font-weight: 700;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent-border);
+}
+
+.cal-grid .day.selected {
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 4px 12px -2px var(--accent-border);
+  font-weight: 700;
+  animation: dayPop 260ms var(--ease);
+}
+@media (prefers-color-scheme: dark) {
+  .cal-grid .day.selected { color: #161521; }
+}
+
+.cal-grid .day.blocked {
+  color: var(--text-soft);
+  background: var(--danger-bg);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.cal-grid .day.blocked:hover {
+  transform: none;
+  background: var(--danger-bg);
+}
+
+/* ══════════════════════════════════════════════════
+   Список заказов
+   ══════════════════════════════════════════════════ */
+
+.orders {
+  width: 100%;
+  max-width: 720px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.orders-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.orders ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.orders li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+  animation: rise 300ms var(--ease) backwards;
+}
+.orders li:last-child { margin-bottom: 0; }
+.orders li:nth-child(1) { animation-delay: 30ms; }
+.orders li:nth-child(2) { animation-delay: 60ms; }
+.orders li:nth-child(3) { animation-delay: 90ms; }
+.orders li:nth-child(4) { animation-delay: 120ms; }
+.orders li:nth-child(5) { animation-delay: 150ms; }
+.orders li:nth-child(6) { animation-delay: 180ms; }
+.orders li:nth-child(7) { animation-delay: 210ms; }
+.orders li:nth-child(n+8) { animation-delay: 240ms; }
+
+.orders li:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.orders li.done {
+  color: var(--text-soft);
+  background: var(--success-bg);
+}
+
+.col-date {
+  min-width: 92px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-phone {
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.col-addr {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  transition: transform var(--speed) var(--ease);
+}
+input[type='checkbox']:hover { transform: scale(1.15); }
+input[type='checkbox']:disabled {
+  cursor: default;
+  opacity: 0.4;
+  transform: none;
+}
+
+.empty {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.error {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  background: var(--danger-bg);
+  font-size: 15px;
+  border: 1px solid var(--danger-border);
+  animation: shake 420ms var(--ease);
+}
+
+/* ══════════════════════════════════════════════════
+   Список пользователей
+   ══════════════════════════════════════════════════ */
+
+.users {
+  width: 100%;
+  max-width: 720px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.users ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.users li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--speed) var(--ease);
+}
+.users li:hover { background: var(--accent-soft); }
+.users li .uname {
+  flex: 1;
+  color: var(--text-h);
+  font-weight: 500;
+}
+.users li .kicked {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════════
+   Модалки
+   ══════════════════════════════════════════════════ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 12, 22, 0.5);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 200ms var(--ease);
+}
+
+.modal {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100svh - 48px);
+  overflow: auto;
+  padding: 26px 26px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+  animation: pop 260ms var(--ease);
+}
+
+.modal dl {
+  margin: 14px 0 18px;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px 14px;
+}
+
+.modal dt {
+  color: var(--text-soft);
+  font-size: 14px;
+  padding-top: 2px;
+}
+
+.modal dd {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.modal .row { margin-top: 10px; }
+.modal input[type='date'] { width: auto; min-width: 150px; }
+.modal button { margin-top: 10px; }
+.modal .row button { margin-top: 0; }
+
+/* ══════════════════════════════════════════════════
+   Поля ввода
+   ══════════════════════════════════════════════════ */
+
+input:not([type='checkbox']):not([type='file']),
+textarea,
+select {
+  font: inherit;
+  width: 100%;
+  padding: 10px 13px;
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  transition:
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease),
+    background var(--speed) var(--ease);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-soft);
+}
+
+input[type='file'] {
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+input[type='file']::file-selector-button {
+  font: inherit;
+  font-weight: 500;
+  margin-right: 12px;
+  padding: 0 14px;
+  height: 38px;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  background: var(--accent-soft);
+  cursor: pointer;
+  transition: background var(--speed) var(--ease);
+}
+input[type='file']::file-selector-button:hover {
+  background: var(--accent-border);
+}
+
+form.row input {
+  width: auto;
+  flex: 1;
+}
+
+/* ══════════════════════════════════════════════════
+   Мелочи и доступность
+   ══════════════════════════════════════════════════ */
+
+::selection {
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

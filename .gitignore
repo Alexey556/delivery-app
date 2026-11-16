@@ -1,0 +1,23 @@
+# Python / Django
+venv/
+env/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/
+staticfiles/
+
+# Node / React
+node_modules/
+frontend/dist/
+frontend/.env
+
+# Секреты и настройки окружения
+.env
+*.env
+settings_local.py
+
+# IDE и ОС
+.vscode/
+.idea/
+.DS_Store
